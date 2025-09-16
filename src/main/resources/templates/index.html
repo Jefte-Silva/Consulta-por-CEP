@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Consulta de CEP</title>
+</head>
+<body>
+<h1>Buscar Endereço por CEP</h1>
+
+<form th:action="@{/buscar}" method="get">
+    <label for="cep">Digite o CEP:</label>
+    <input type="text" id="cep" name="cep" required placeholder="Ex: 01001-000" />
+    <button type="submit">Buscar</button>
+</form>
+
+<div th:if="${mensagemErro}" style="color: red;">
+    <p th:text="${mensagemErro}"></p>
+</div>
+
+<div th:if="${endereco}">
+    <h2>Endereço Encontrado:</h2>
+    <p><strong>CEP:</strong><span th:text="${endereco.cep}"></span></p>
+    <p><strong>Logradouro:</strong> <span th:text="${endereco.logradouro}"></span></p>
+    <p><strong>Bairro:</strong> <span th:text="${endereco.bairro}"></span></p>
+    <p><strong>Cidade:</strong> <span th:text="${endereco.localidade}"></span></p>
+    <p><strong>Estado:</strong> <span th:text="${endereco.uf}"></span></p>
+    <br>
+    <a href="/" class="btn-retornar">Retornar</a>
+</div>
+
+<footer>
+    <p>&copy; <span th:text="${anoAtual}"></span></p>
+</footer>
+</body>
+</html>
